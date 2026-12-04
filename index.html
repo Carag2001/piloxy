@@ -1,992 +1,170 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Piloxy – Agence Marketing Digital & Communication Visuelle</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07090C">
+<title>PILOXY — Ensemble, faisons bouger nos communes</title>
+<meta name="description" content="Association en projet portée par des jeunes à Inzinzac-Lochrist et Hennebont : créer, partager et agir pour notre territoire.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --blue:        #0066FF;
-    --blue-bright: #3385FF;
-    --blue-pale:   #E6EEFF;
-    --blue-deep:   #0044BB;
-
-    --black:       #0A0A0F;
-    --dark:        #111118;
-    --dark-2:      #1A1A24;
-    --gray-dark:   #2C2C3A;
-    --gray-mid:    #6B6B80;
-    --gray-light:  #C4C4D0;
-    --gray-pale:   #EBEBF0;
-
-    --beige:       #F5F2EC;
-    --beige-dark:  #E8E3D8;
-    --white:       #FFFFFF;
-
-    --text-dark:   #0A0A0F;
-    --text-mid:    #3A3A4A;
-    --text-light:  #6B6B80;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Jost', sans-serif;
-    background: var(--beige);
-    color: var(--text-dark);
-    font-weight: 300;
-    font-size: 16px;
-    line-height: 1.75;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 4rem;
-    background: rgba(245,242,236,0.96);
-    border-bottom: 1px solid var(--beige-dark);
-    backdrop-filter: blur(10px);
-  }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.7rem;
-    font-weight: 600;
-    color: var(--black);
-    letter-spacing: 0.04em;
-    text-decoration: none;
-  }
-
-  .nav-logo span { color: var(--blue); }
-
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-
-  .nav-links a {
-    text-decoration: none;
-    font-size: 0.78rem;
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-light);
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--blue); }
-
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 8rem 2rem 6rem;
-    background: var(--black);
-    position: relative;
-  }
-
-  .hero-tag {
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--blue-bright);
-    font-weight: 400;
-    margin-bottom: 2rem;
-    display: inline-block;
-  }
-
-  #hero h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3.8rem, 8vw, 7.5rem);
-    font-weight: 300;
-    line-height: 1.0;
-    color: var(--white);
-    letter-spacing: -0.02em;
-    margin-bottom: 2rem;
-  }
-
-  #hero h1 em { font-style: italic; color: var(--blue-bright); }
-
-  .hero-rule {
-    width: 40px;
-    height: 1px;
-    background: var(--blue);
-    margin: 0 auto 2rem;
-  }
-
-  .hero-sub {
-    font-size: 1rem;
-    color: var(--gray-light);
-    max-width: 480px;
-    margin: 0 auto 3rem;
-    line-height: 1.9;
-    font-weight: 300;
-  }
-
-  .btn-primary {
-    display: inline-block;
-    padding: 0.85rem 2.5rem;
-    background: transparent;
-    color: var(--white);
-    text-decoration: none;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    font-weight: 500;
-    border: 1px solid rgba(255,255,255,0.3);
-    transition: border-color 0.25s, color 0.25s;
-    font-family: 'Jost', sans-serif;
-    cursor: pointer;
-  }
-
-  .btn-primary:hover {
-    border-color: var(--blue);
-    color: var(--blue-bright);
-  }
-
-  /* ── SECTIONS ── */
-  section { padding: 6rem 2rem; }
-  .container { max-width: 1100px; margin: 0 auto; }
-
-  .section-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--blue);
-    font-weight: 400;
-    margin-bottom: 0.6rem;
-    display: block;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 300;
-    color: var(--text-dark);
-    line-height: 1.15;
-    margin-bottom: 0.8rem;
-  }
-
-  .section-title em { font-style: italic; color: var(--blue); }
-
-  .divider {
-    width: 36px;
-    height: 1px;
-    background: var(--blue);
-    margin: 1.5rem 0 2.5rem;
-  }
-
-  .divider.center { margin-left: auto; margin-right: auto; }
-
-  /* ── À PROPOS ── */
-  #apropos { background: var(--beige); }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: start;
-  }
-
-  .about-text p { color: var(--text-mid); margin-bottom: 1.2rem; font-size: 0.97rem; }
-
-  .about-mission {
-    background: var(--white);
-    border-left: 2px solid var(--blue);
-    padding: 2rem 2rem 2rem 2.5rem;
-  }
-
-  .about-mission h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--black);
-    margin-bottom: 1rem;
-  }
-
-  .about-mission p { color: var(--text-mid); font-size: 0.93rem; margin-bottom: 1rem; }
-  .about-mission p:last-child { margin-bottom: 0; }
-
-  /* ── SERVICES ── */
-  #services { background: var(--white); }
-
-  .services-intro { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
-  .services-intro p { color: var(--text-mid); font-size: 0.97rem; }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--gray-pale);
-    border: 1px solid var(--gray-pale);
-  }
-
-  .service-card {
-    background: var(--white);
-    padding: 2.5rem;
-    transition: background 0.25s;
-    border-top: 2px solid transparent;
-  }
-
-  .service-card:hover {
-    background: var(--blue-pale);
-    border-top-color: var(--blue);
-  }
-
-  .service-tag {
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--blue);
-    display: block;
-    margin-bottom: 1rem;
-    font-weight: 400;
-  }
-
-  .service-card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--black);
-    margin-bottom: 0.8rem;
-  }
-
-  .service-card p { color: var(--text-mid); font-size: 0.9rem; margin-bottom: 1rem; }
-
-  .service-list { list-style: none; margin-top: 0.8rem; }
-
-  .service-list li {
-    font-size: 0.85rem;
-    color: var(--text-light);
-    padding: 0.3rem 0 0.3rem 1.2rem;
-    position: relative;
-    border-bottom: 1px solid var(--gray-pale);
-  }
-
-  .service-list li:last-child { border-bottom: none; }
-
-  .service-list li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--blue);
-    font-size: 0.75rem;
-  }
-
-  /* ── RÉALISATIONS ── */
-  #realisations { background: var(--beige); }
-
-  .realisations-intro { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
-  .realisations-intro p { color: var(--text-mid); font-size: 0.97rem; }
-
-  .projets-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  .projet-card {
-    background: var(--white);
-    border: 1px solid var(--beige-dark);
-    overflow: hidden;
-    transition: transform 0.25s, box-shadow 0.25s;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .projet-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-  }
-
-  /* ── VISUEL PROJET (image via URL) ── */
-  .projet-visuel {
-    aspect-ratio: 4/3;
-    background: var(--beige-dark);
-    display: block;           /* devient un <a> cliquable si lien site */
-    position: relative;
-    overflow: hidden;
-    text-decoration: none;
-  }
-
-  /* Image chargée via l'attribut data-image-url */
-  .projet-visuel img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-  }
-
-  .projet-card:hover .projet-visuel img { transform: scale(1.04); }
-
-  /* Placeholder quand aucune image n'est fournie */
-  .projet-visuel-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    color: var(--gray-light);
-  }
-
-  .projet-visuel-placeholder svg {
-    width: 36px;
-    height: 36px;
-    opacity: 0.4;
-  }
-
-  .projet-visuel-placeholder span {
-    font-family: 'Jost', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    opacity: 0.5;
-  }
-
-  /* Overlay "Voir le site" au survol si un lien est défini */
-  .projet-visuel-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 40, 120, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    backdrop-filter: blur(2px);
-  }
-
-  .projet-visuel:hover .projet-visuel-overlay { opacity: 1; }
-
-  .projet-visuel-overlay span {
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--white);
-    border: 1px solid rgba(255,255,255,0.6);
-    padding: 0.6rem 1.4rem;
-    font-family: 'Jost', sans-serif;
-    font-weight: 400;
-  }
-
-  /* Badge "Aucun lien" discret */
-  .projet-no-link .projet-visuel { cursor: default; }
-
-  /* ── INFOS PROJET ── */
-  .projet-info {
-    padding: 1.5rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .projet-secteur {
-    font-size: 0.63rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--blue);
-    font-weight: 400;
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .projet-client {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--black);
-    margin-bottom: 0.4rem;
-  }
-
-  .projet-desc {
-    font-size: 0.875rem;
-    color: var(--text-mid);
-    line-height: 1.7;
-    flex: 1;
-  }
-
-  .projet-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1.2rem;
-  }
-
-  .projet-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .projet-tag {
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-    border: 1px solid var(--gray-pale);
-    padding: 0.2rem 0.7rem;
-    background: var(--beige);
-  }
-
-  /* Lien "Voir le site" sous la carte */
-  .projet-site-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--blue);
-    text-decoration: none;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: color 0.2s;
-    flex-shrink: 0;
-  }
-
-  .projet-site-link:hover { color: var(--blue-deep); }
-
-  .projet-site-link svg {
-    width: 12px;
-    height: 12px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* ── VALEURS ── */
-  #valeurs { background: var(--dark); }
-  #valeurs .section-label { color: var(--blue-bright); }
-  #valeurs .section-title { color: var(--white); }
-  #valeurs .section-title em { color: var(--blue-bright); }
-  #valeurs .divider { background: var(--blue); }
-
-  .valeurs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--gray-dark);
-    border: 1px solid var(--gray-dark);
-    margin-top: 1rem;
-  }
-
-  .valeur-item {
-    background: var(--dark-2);
-    padding: 3rem 2.5rem;
-    transition: background 0.2s;
-  }
-
-  .valeur-item:hover { background: var(--gray-dark); }
-
-  .valeur-num {
-    font-size: 0.6rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--blue);
-    display: block;
-    margin-bottom: 1.2rem;
-  }
-
-  .valeur-item h4 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 0.8rem;
-  }
-
-  .valeur-item p { font-size: 0.875rem; color: var(--gray-mid); line-height: 1.8; }
-
-  /* ── FONDATEUR ── */
-  #fondateur { background: var(--beige); }
-
-  .fondateur-wrap {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 5rem;
-    align-items: center;
-  }
-
-  .fondateur-portrait {
-    aspect-ratio: 3/4;
-    background: var(--beige-dark);
-    border: 1px solid var(--gray-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .portrait-initials {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 4rem;
-    font-weight: 300;
-    color: var(--blue);
-    font-style: italic;
-    opacity: 0.5;
-  }
-
-  .fondateur-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
-    font-weight: 400;
-    color: var(--black);
-    margin-bottom: 0.3rem;
-  }
-
-  .fondateur-title {
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-    margin-bottom: 2rem;
-    display: block;
-  }
-
-  .fondateur-bio p { color: var(--text-mid); font-size: 0.97rem; margin-bottom: 1rem; }
-
-  /* ── CONTACT ── */
-  #contact { background: var(--black); text-align: center; }
-  #contact .section-label { color: var(--blue-bright); }
-  #contact .section-title { color: var(--white); }
-  #contact .section-title em { color: var(--blue-bright); }
-  #contact .divider { background: var(--blue); }
-
-  .social-grid {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .social-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 2rem 2.5rem;
-    border: 1px solid var(--gray-dark);
-    background: var(--dark-2);
-    text-decoration: none;
-    min-width: 160px;
-    transition: border-color 0.2s, background 0.2s;
-  }
-
-  .social-card:hover {
-    background: var(--gray-dark);
-    border-color: var(--blue);
-  }
-
-  .social-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
-
-  .social-icon svg { width: 26px; height: 26px; fill: var(--gray-mid); transition: fill 0.2s; }
-  .social-card:hover .social-icon svg { fill: var(--blue-bright); }
-
-  .social-name {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-    font-weight: 400;
-  }
-
-  .social-handle {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.05rem;
-    font-weight: 400;
-    color: var(--white);
-    font-style: italic;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--dark);
-    color: var(--gray-mid);
-    text-align: center;
-    padding: 2rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    border-top: 1px solid var(--gray-dark);
-  }
-
-  footer span { color: var(--blue-bright); }
-
-  /* ── FADE IN ── */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    .projets-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .about-grid, .fondateur-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
-    .services-grid { grid-template-columns: 1fr; }
-    .valeurs-grid { grid-template-columns: 1fr; }
-    .projets-grid { grid-template-columns: 1fr; }
-  }
-</style>
-</head>
-<body>
-
-<nav>
-  <a class="nav-logo" href="#hero">Pil<span>o</span>xy</a>
-  <ul class="nav-links">
-    <li><a href="#apropos">À propos</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#realisations">Réalisations</a></li>
-    <li><a href="#fondateur">Équipe</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- ── HERO ── -->
-<section id="hero">
-  <p class="hero-tag">Agence Marketing Digital &amp; Communication Visuelle</p>
-  <h1>Donnez de la <em>voix</em><br>à votre entreprise</h1>
-  <div class="hero-rule"></div>
-  <p class="hero-sub">Piloxy accompagne commerces, indépendants et projets locaux pour développer leur visibilité, soigner leur image et renforcer leur présence en ligne.</p>
-  <a href="#services" class="btn-primary">Découvrir nos services</a>
-</section>
-
-<!-- ── À PROPOS ── -->
-<section id="apropos">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-text fade-in">
-        <span class="section-label">Qui sommes-nous</span>
-        <h2 class="section-title">Une agence à votre <em>service</em></h2>
-        <div class="divider"></div>
-        <p>L'agence Piloxy est spécialisée dans le marketing digital et la communication visuelle, fondée et dirigée par M. Dauber Maholo, auto-entrepreneur passionné par le numérique et l'accompagnement des entreprises.</p>
-        <p>Notre agence ne se limite pas uniquement à la publicité ou aux réseaux sociaux. Nous proposons un accompagnement complet afin d'aider les entreprises à construire une véritable identité digitale professionnelle.</p>
-        <p>Aujourd'hui, être présent en ligne est devenu indispensable pour attirer des clients, gagner en crédibilité et faire évoluer son activité.</p>
-      </div>
-      <div class="about-mission fade-in">
-        <h3>Notre mission</h3>
-        <p>La mission de Piloxy est simple : permettre aux entreprises de se développer grâce au digital.</p>
-        <p>Beaucoup d'entreprises possèdent un savoir-faire exceptionnel mais manquent de visibilité ou de stratégie de communication. Notre rôle est de mettre en avant leur activité à travers des contenus de qualité, une image professionnelle et des outils modernes.</p>
-        <p>Nous croyons qu'une entreprise doit pouvoir présenter ses services de manière claire, attractive et professionnelle afin de se démarquer de la concurrence.</p>
-        <p>Notre objectif est également de créer une relation de confiance avec chaque client en proposant un accompagnement personnalisé et des solutions adaptées à chaque projet.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── SERVICES ── -->
-<section id="services">
-  <div class="container">
-    <div class="services-intro fade-in">
-      <span class="section-label">Ce que nous faisons</span>
-      <h2 class="section-title">Nos <em>services</em></h2>
-      <div class="divider center"></div>
-      <p>Des solutions complètes pour construire et valoriser votre image digitale, pensées pour chaque profil d'entreprise.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card fade-in">
-        <span class="service-tag">Service 01</span>
-        <h3>Création de contenu</h3>
-        <p>Les réseaux sociaux et internet occupent une place essentielle dans la communication des entreprises. Nous créons du contenu moderne et attractif pour capter l'attention et améliorer votre image de marque.</p>
-        <ul class="service-list">
-          <li>Publications pour les réseaux sociaux</li>
-          <li>Visuels professionnels</li>
-          <li>Vidéos promotionnelles</li>
-          <li>Contenus pour Instagram, TikTok, Facebook et autres plateformes</li>
-        </ul>
-      </div>
-      <div class="service-card fade-in">
-        <span class="service-tag">Service 02</span>
-        <h3>Création de sites web</h3>
-        <p>Un site internet est la vitrine digitale d'une entreprise. Piloxy conçoit des sites web modernes, professionnels et adaptés aux besoins de chaque client.</p>
-        <ul class="service-list">
-          <li>Présenter votre activité de manière claire</li>
-          <li>Améliorer la visibilité sur internet</li>
-          <li>Renforcer la crédibilité de votre entreprise</li>
-          <li>Faciliter la prise de contact avec les clients</li>
-        </ul>
-      </div>
-      <div class="service-card fade-in">
-        <span class="service-tag">Service 03</span>
-        <h3>Photographie &amp; Vidéo</h3>
-        <p>Une bonne photo ou une vidéo de qualité peut avoir un impact considérable sur la perception d'une entreprise. Nous produisons des contenus visuels capables d'attirer l'attention et de valoriser votre image.</p>
-        <ul class="service-list">
-          <li>Photographie professionnelle</li>
-          <li>Tournage vidéo</li>
-          <li>Mise en avant de produits</li>
-          <li>Vidéos publicitaires et promotionnelles</li>
-          <li>Captation d'événements</li>
-        </ul>
-      </div>
-      <div class="service-card fade-in">
-        <span class="service-tag">Service 04</span>
-        <h3>Montage vidéo &amp; Retouche</h3>
-        <p>Le montage est une étape importante pour obtenir un rendu professionnel et dynamique. Grâce à ces compétences, nous créons des contenus modernes, fluides et adaptés aux tendances actuelles.</p>
-        <ul class="service-list">
-          <li>Montage vidéo</li>
-          <li>Effets visuels</li>
-          <li>Correction des couleurs</li>
-          <li>Retouche photo</li>
-          <li>Optimisation pour les réseaux sociaux</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════════════════════════
-     RÉALISATIONS
-     ══════════════════════════════════════════════════════════════════
-
-  Pour chaque projet, vous avez 2 choses à renseigner :
-
-  1. L'IMAGE  →  dans data-image-url="https://..."
-     Collez l'URL de n'importe quelle image en ligne (Unsplash, Drive
-     partagé, hébergement perso, etc.).
-     Ex : data-image-url="https://images.unsplash.com/photo-XXXX"
-
-  2. LE LIEN DU SITE  →  dans data-site-url="https://..."
-     Collez l'URL du site du client. Si vous n'avez pas encore de lien,
-     laissez data-site-url="" ou retirez l'attribut.
-
-  Le script en bas de page fait tout le reste automatiquement :
-  – il charge l'image, affiche un overlay "Voir le site" au survol,
-    et ajoute un lien cliquable sous les tags du projet.
-  ══════════════════════════════════════════════════════════════════ -->
-<section id="realisations">
-  <div class="container">
-    <div class="realisations-intro fade-in">
-      <span class="section-label">Portfolio</span>
-      <h2 class="section-title">Nos <em>réalisations</em></h2>
-      <div class="divider center"></div>
-      <p>Quelques projets menés pour des entreprises locales et indépendants. Chaque mission est unique et traitée avec le même niveau d'exigence.</p>
-    </div>
-
-    <div class="projets-grid">
-
-      <!-- ── PROJET 1 ──────────────────────────────────────────────
-           data-image-url : URL de l'image (laisser vide si pas d'image)
-           data-site-url  : URL du site client (laisser vide si pas de site)
-      ────────────────────────────────────────────────────────────── -->
-      <!--<div class="projet-card fade-in"
-           data-image-url=""
-           data-site-url="">
-        <a class="projet-visuel" href="#" target="_blank" rel="noopener">
-          <!-- L'image et l'overlay sont injectés par le script -->
-        <!--</a>
-        <div class="projet-info">
-          <span class="projet-secteur">Restauration</span>
-          <p class="projet-client">Nom du client</p>
-          <p class="projet-desc">Courte description de la mission réalisée pour ce client. Quelques lignes suffisent.</p>
-          <div class="projet-footer">
-            <div class="projet-tags">
-              <span class="projet-tag">Réseaux sociaux</span>
-              <span class="projet-tag">Photo</span>
-            </div>
-            <!-- Le lien "Voir le site" est injecté ici par le script -->
-          </div>
-        </div>
-      </div>
-
-      <!-- ══ AJOUTEZ VOS PROJETS ICI ══
-           Copier-coller un bloc .projet-card ci-dessus,
-           remplissez data-image-url et data-site-url,
-           puis mettez à jour secteur, client, desc et tags.
-      -->
-
-    </div>
-  </div>
-</section>
-
-<!-- ── VALEURS ── -->
-<section id="valeurs">
-  <div class="container">
-    <div style="text-align:center" class="fade-in">
-      <span class="section-label">Notre philosophie</span>
-      <h2 class="section-title">Ce en quoi nous <em>croyons</em></h2>
-      <div class="divider center"></div>
-    </div>
-    <div class="valeurs-grid">
-      <div class="valeur-item fade-in">
-        <span class="valeur-num">01 — Valeur</span>
-        <h4>Sérieux</h4>
-        <p>Chaque projet est traité avec rigueur et professionnalisme, du premier échange jusqu'à la livraison finale.</p>
-      </div>
-      <div class="valeur-item fade-in">
-        <span class="valeur-num">02 — Valeur</span>
-        <h4>Créativité</h4>
-        <p>Nous apportons un regard neuf et des idées originales pour que votre image se démarque réellement.</p>
-      </div>
-      <div class="valeur-item fade-in">
-        <span class="valeur-num">03 — Valeur</span>
-        <h4>Proximité</h4>
-        <p>Un accompagnement personnalisé et une relation de confiance durable avec chaque client.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FONDATEUR ── -->
-<section id="fondateur">
-  <div class="container">
-    <div class="fondateur-wrap">
-      <div class="fondateur-portrait fade-in">
-        <span class="portrait-initials">DM</span>
-      </div>
-      <div class="fade-in">
-        <span class="section-label">L'équipe</span>
-        <p class="fondateur-name">Dauber Maholo</p>
-        <span class="fondateur-title">Fondateur &amp; Dirigeant · Auto-entrepreneur</span>
-        <div class="divider"></div>
-        <div class="fondateur-bio">
-          <p>Passionné par le numérique et l'accompagnement des entreprises, Dauber Maholo a fondé Piloxy avec une conviction forte : chaque entreprise, quelle que soit sa taille, mérite une présence digitale à la hauteur de son savoir-faire.</p>
-          <p>Son expertise couvre le marketing digital, la communication visuelle, la création de contenu et le développement web. Il intervient directement sur chaque projet, garantissant un suivi personnalisé et un résultat aligné avec les objectifs de chaque client.</p>
-          <p>Avec Piloxy, vous avez un interlocuteur unique, disponible, et pleinement investi dans la réussite de votre activité.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="container">
-    <div style="text-align:center" class="fade-in">
-      <span class="section-label">Nous contacter</span>
-      <h2 class="section-title">Retrouvez-nous sur nos <em>réseaux</em></h2>
-      <div class="divider center"></div>
-    </div>
-    <div class="social-grid fade-in">
-      <a class="social-card" href="https://www.instagram.com/D-Maholo" target="_blank" rel="noopener">
-        <div class="social-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </div>
-        <span class="social-name">Instagram</span>
-        <span class="social-handle">@D-Maholo</span>
-      </a>
-      <a class="social-card" href="https://www.tiktok.com/@_0_woody_0_" target="_blank" rel="noopener">
-        <div class="social-icon">
-          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg>
-        </div>
-        <span class="social-name">TikTok</span>
-        <span class="social-handle">@_0_woody_0_</span>
-      </a>
-      <a class="social-card" href="https://www.snapchat.com/add/kini-dauber" target="_blank" rel="noopener">
-        <div class="social-icon">
-          <svg viewBox="0 0 24 24"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.317 4.45l-.004.045c-.016.176-.032.352.05.523.237.497 1.12.843 1.473.96.238.077.48.116.486.321.004.143-.109.287-.3.349-.176.057-.371.078-.566.079-.21.001-.41.006-.595.063-.344.107-.408.372-.272.558l.016.023c.197.265.424.568.424.858 0 .29-.149.484-.354.612-.257.162-.579.246-.897.322-.419.098-.815.19-1.043.416-.261.26-.326.606-.392.957-.052.279-.106.566-.27.787-.176.237-.455.34-.752.34-.158 0-.32-.027-.474-.079-.298-.101-.557-.291-.816-.481-.361-.262-.722-.523-1.15-.523-.427 0-.789.261-1.15.523-.259.19-.518.38-.816.481-.154.052-.316.079-.474.079-.297 0-.576-.103-.752-.34-.164-.221-.218-.508-.27-.787-.066-.351-.131-.697-.392-.957-.228-.226-.624-.318-1.043-.416-.318-.076-.64-.16-.897-.322-.205-.128-.354-.322-.354-.612 0-.29.227-.593.424-.858l.016-.023c.136-.186.072-.451-.272-.558-.185-.057-.385-.062-.595-.063-.195-.001-.39-.022-.566-.079-.191-.062-.304-.206-.3-.349.006-.205.248-.244.486-.321.353-.117 1.236-.463 1.473-.96.082-.171.066-.347.05-.523l-.004-.045c-.086-1.231-.212-3.057.317-4.45C7.853 1.069 11.215.793 12.206.793z"/></svg>
-        </div>
-        <span class="social-name">Snapchat</span>
-        <span class="social-handle">kini-dauber</span>
-      </a>
-      <a class="social-card" href="mailto:maholo.contact@gmail.com">
-        <div class="social-icon">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        </div>
-        <span class="social-name">E-mail</span>
-        <span class="social-handle">maholo.contact@gmail.com</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 <span>Piloxy</span> · Agence Marketing Digital &amp; Communication Visuelle · Fondée par Dauber Maholo</p>
-</footer>
-
+:root{--b:#087BFF;--bg:#07090C;--s:#0e1218;--s2:#151b24;--l:#212a37;--t:#f3f6fa;--m:#9aa6b7}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.65 Sora,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:2px solid var(--b);outline-offset:2px}h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1180px;margin:auto;padding:0 5vw}.muted,small{color:var(--m)}p{margin:.6rem 0}
+.nav{position:sticky;top:0;z-index:20;background:#07090cf5;border-bottom:1px solid var(--l)}.nav .wrap{display:flex;align-items:center;gap:.8rem;height:68px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.16em;text-decoration:none;margin-right:auto}.logo i{width:14px;height:14px;background:var(--b);border-radius:3px}
+.burger{width:44px;height:44px;border:1px solid var(--l);border-radius:8px;background:none;color:#fff;font-size:1.3rem;cursor:pointer}
+.menu{position:fixed;top:74px;right:5vw;z-index:20;width:min(300px,90vw);max-height:80vh;overflow:auto;background:var(--s);border:1px solid var(--l);border-radius:12px;padding:.5rem;display:grid}
+.menu a,.menu button{padding:.65rem .8rem;border-radius:8px;text-decoration:none;background:none;border:0;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.menu a:hover,.menu button:hover{background:var(--s2)}.menu hr{width:100%;border:0;border-top:1px solid var(--l)}
+.btn{display:inline-block;padding:.75rem 1.4rem;border:1px solid var(--b);border-radius:8px;background:var(--b);color:#fff;font:600 .95rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#0a66d6}.btn.ghost{background:none;border-color:#33404f}.btn.ghost:hover{border-color:#fff}
+.lnk{background:none;border:0;color:#4da3ff;cursor:pointer;font:inherit;padding:.2rem 0;margin-right:.8rem}
+.sec{padding:4.2rem 0}.alt{background:var(--s);border-block:1px solid var(--l)}.strip{padding:2rem 0;border-bottom:1px solid var(--l)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}.sh h2,.two h2,.band h2{font-size:clamp(1.6rem,3vw,2.2rem)}.sh p{margin:.4rem 0 0;color:var(--m)}
+.hero{padding:4.5rem 0;border-bottom:1px solid var(--l)}.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3.6rem,10vw,7.5rem);font-weight:800;letter-spacing:-.04em}.tag{color:#4da3ff;font-weight:600;font-size:.9rem}
+.slogan{font-size:1.6rem;font-weight:600;margin:.8rem 0}.lead{color:var(--m);max-width:52ch}.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.phd{padding:3.6rem 0 2.6rem;background:var(--s);border-bottom:1px solid var(--l)}.phd h1{font-size:clamp(2rem,5vw,3.2rem)}.phd h1::after{content:"";display:block;width:48px;height:3px;background:var(--b);margin-top:1rem}.phd p{color:var(--m);max-width:62ch;font-size:1.1rem}
+.grid,.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.grid2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.list{display:grid;gap:1rem}
+.card{background:var(--s);border:1px solid var(--l);border-radius:14px;padding:1.5rem;transition:border-color .2s}.alt .card{background:var(--bg)}.card:hover{border-color:#34414f}
+.card h3{margin:.4rem 0 .6rem;font-size:1.15rem}.card ul{padding-left:1.1rem;color:var(--m)}.resp{border-top:1px solid var(--l);padding-top:.8rem;margin:1rem 0 0;font-size:.85rem;color:var(--m)}
+.ico{width:44px;height:44px;border-radius:10px;background:#087bff1f;color:#4da3ff;display:grid;place-items:center;margin-bottom:.8rem}.ico svg{width:22px;height:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}.st b{display:block;font-size:2rem;font-weight:800}.st span{color:var(--m);font-size:.9rem}.stats>.st:not(.card){border-left:1px solid var(--l);padding-left:1.2rem}
+.ph{position:relative;overflow:hidden;border-radius:14px;background:var(--s2);border:1px solid var(--l);min-height:300px;isolation:isolate;color:#fff}.hp{min-height:420px;--img:var(--hero)}.big{min-height:340px}.i{--img:var(--inzinzac)}.h{--img:var(--hennebont)}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:var(--img,none) center/cover}.ph::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 45%,#000000b8)}
+.art{position:absolute;inset:0;z-index:0}.art svg{width:100%;height:100%;color:#fff;opacity:.55}.cap,.txt{position:absolute;z-index:3;left:1.4rem;right:1.4rem;bottom:1.2rem}.cm{text-decoration:none;min-height:300px}.txt p{margin:.3rem 0 0;color:#dfe6ef}
+.thumb{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:1rem}.thumb.ph{min-height:0}
+.ev{display:grid;grid-template-columns:72px 1fr;gap:1.2rem}.date{text-align:center;border:1px solid var(--l);border-radius:10px;padding:.5rem;background:var(--s2);height:fit-content}.date b{display:block;font-size:1.6rem;line-height:1.1}.date span{font-size:.75rem;color:var(--m)}
+.empty{text-align:center;padding:3rem 1.5rem;border:1px dashed #33404f;border-radius:14px;background:var(--s)}.empty .ico{margin:0 auto 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}.chip{padding:.4rem .9rem;border:1px solid var(--l);border-radius:99px;font:inherit;font-size:.85rem;color:var(--m);background:none}button.chip{cursor:pointer}[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.step small{font-weight:600;color:#4da3ff}.step.on{border-color:var(--b)}.band{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}details{border:1px solid var(--l);border-radius:10px;padding:1rem 1.2rem;background:var(--s);margin-bottom:.7rem}summary{cursor:pointer;font-weight:600}
+form{display:grid;gap:.9rem}label{display:grid;gap:.35rem;font-size:.9rem;color:var(--m)}.chk{display:flex;gap:.6rem;align-items:start;color:var(--t)}
+input,select,textarea{padding:.8rem .9rem;border-radius:8px;border:1px solid #2c3746;background:#0a0d12;color:var(--t);font:inherit}input:focus,select:focus,textarea:focus{border-color:var(--b);outline:0}input[type=checkbox]{margin-top:.35rem}
+.msg{color:#4da3ff;margin:0;min-height:1.2em}.box{padding:2rem}.tabs{display:flex;margin-bottom:1.2rem}.tabs button{flex:1;padding:.7rem;border:0;border-bottom:2px solid var(--l);border-radius:0;background:none;color:var(--m);font:inherit;cursor:pointer}.tabs [aria-pressed=true]{color:#fff;border-color:var(--b)}
+.pane{display:grid;gap:1rem}.bar{display:grid;grid-template-columns:110px 1fr 30px;gap:.6rem;align-items:center}.bar i{height:8px;border-radius:9px;background:var(--b)}
+footer{background:var(--s);border-top:1px solid var(--l);padding:3rem 0 1.5rem;color:var(--m);font-size:.9rem}.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}.fg b{color:#fff}.fg a,.fg span{display:block;text-decoration:none;padding:.15rem 0}.fg a:hover{color:#fff}.fb{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--l);font-size:.8rem}
+@media(min-width:801px){.rev>:first-child{order:2}}
+@media(max-width:800px){.hero-g,.two,.fg{grid-template-columns:1fr}.hp{min-height:260px}.sec{padding:3rem 0}}@media(max-width:560px){.nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="nav"><div class="wrap"><a class="logo" href="#/accueil"><i></i>PILOXY</a><a class="btn" href="#/rejoindre">Rejoindre l'association</a><button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button></div></header>
+<nav class="menu" id="mn" hidden></nav><main id="app"></main><footer id="ft"></footer>
 <script>
-  /* ── Fade-in au scroll ── */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-  /* ── Projets : image via URL + lien site ──
-     Pour chaque .projet-card :
-       data-image-url → charge l'image dans le .projet-visuel
-       data-site-url  → rend le visuel cliquable + ajoute un lien sous les tags
-  ── */
-  document.querySelectorAll('.projet-card').forEach(card => {
-    const imageUrl = card.dataset.imageUrl || '';
-    const siteUrl  = card.dataset.siteUrl  || '';
-    const visuel   = card.querySelector('.projet-visuel');
-    const footer   = card.querySelector('.projet-footer');
-
-    /* --- IMAGE --- */
-    if (imageUrl) {
-      const img = document.createElement('img');
-      img.src = imageUrl;
-      img.alt = card.querySelector('.projet-client')?.textContent || 'Projet';
-      visuel.appendChild(img);
-    } else {
-      /* Placeholder si aucune image */
-      const placeholder = document.createElement('div');
-      placeholder.className = 'projet-visuel-placeholder';
-      placeholder.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-          <rect x="3" y="3" width="18" height="18" rx="2"/>
-          <path d="M3 15l5-5 4 4 3-3 6 6"/>
-          <circle cx="8.5" cy="8.5" r="1.5"/>
-        </svg>
-        <span>Votre image</span>`;
-      visuel.appendChild(placeholder);
-    }
-
-    /* --- LIEN SITE --- */
-    if (siteUrl) {
-      /* Overlay au survol du visuel */
-      const overlay = document.createElement('div');
-      overlay.className = 'projet-visuel-overlay';
-      overlay.innerHTML = '<span>Voir le site →</span>';
-      visuel.appendChild(overlay);
-
-      /* Rendre le <a> fonctionnel */
-      visuel.href = siteUrl;
-
-      /* Lien texte sous les tags */
-      const link = document.createElement('a');
-      link.href = siteUrl;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.className = 'projet-site-link';
-      link.innerHTML = `Voir le site
-        <svg viewBox="0 0 24 24">
-          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
-          <polyline points="15 3 21 3 21 9"/>
-          <line x1="10" y1="14" x2="21" y2="3"/>
-        </svg>`;
-      footer.appendChild(link);
-    } else {
-      /* Pas de lien → désactiver le <a> du visuel */
-      visuel.removeAttribute('href');
-      card.classList.add('projet-no-link');
-    }
-  });
-</script>
-</body>
-</html>
+const K='piloxy_v2',$=q=>document.querySelector(q),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),today=()=>new Date().toISOString().slice(0,16),
+uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random(),
+fmt=d=>d?new Date(d).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'}):'Date à confirmer',
+h=(t,a,...k)=>{const e=document.createElement(t);for(const x in a||{})x.includes('-')?e.setAttribute(x,a[x]):e[x]=a[x];e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
+let DB={users:[],requests:[],events:[],news:[],audit:[],settings:{}},cf='',tab='in',SES=null,V=[],cur=0,saveOK=true;
+try{DB={...DB,...JSON.parse(localStorage.getItem(K))}}catch{}
+try{localStorage.setItem(K+'t','1');localStorage.removeItem(K+'t')}catch{saveOK=false}
+try{SES=JSON.parse(sessionStorage.px)}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(DB))}catch{saveOK=false}},setSes=o=>{SES=o;try{o?sessionStorage.px=JSON.stringify(o):sessionStorage.removeItem('px')}catch{}};
+const R={member:1,team_lead:2,admin:3,super_admin:4},ROLES=Object.keys(R),RL={member:'Membre',team_lead:'Responsable d\'équipe',admin:'Administrateur',super_admin:'Super administrateur'},ST=[['new','Nouvelle'],['prog','En cours de traitement'],['done','Traitée']];
+const me=()=>SES&&SES.exp>Date.now()&&DB.users.find(u=>u.id===SES.id&&u.on),can=m=>{const u=me();return!!u&&R[u.role]>=R[m]},okMail=e=>/^\S+@\S+\.\S+$/.test(e);
+const log=(a,d)=>{DB.audit.unshift({t:new Date().toISOString(),u:me()?.email||'-',a,d});DB.audit.length=Math.min(DB.audit.length,300);save()};
+async function hash(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:310000,hash:'SHA-256'},k,256))}
+async function addUser(name,email,pw,role){const salt=b64(crypto.getRandomValues(new Uint8Array(16))),u={id:uid(),name,email:email.toLowerCase(),salt,hash:await hash(pw,salt),role,on:true};DB.users.push(u);save();return u}
+const INZ='https://www.lorientbretagnesudtourisme.fr/uploads/2021/06/345-inzinzac-lochrist-hd-lbst-thibault-poriel-1024x683.jpg',HEN='https://www.hennebont.net/wp-content/uploads/2018/07/tous-broerech002.jpg',PH={hero:INZ,inzinzac:INZ,hennebont:HEN};
+function img(v,u){const r=document.documentElement.style;if(!/^(https:\/\/|data:image\/)/.test(u||''))return r.setProperty(v,'none');const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>r.setProperty(v,`url("${u.replace(/"/g,'%22')}")`);im.src=u}
+const initImg=()=>['hero','inzinzac','hennebont'].forEach(k=>img('--'+k,DB.settings[k]||PH[k]));
+const IC={users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',news:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',heart:'<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 018-2.7A4.5 4.5 0 0120 9c0 6.1-8 11-8 11z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',cam:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.2"/><path d="M8 7l1.5-3h5L16 7"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'};
+const SV=b=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1.5">${b}</svg>`,WV=y=>`<path opacity="${.7-y/500}" d="M0 ${y}q50-24 100 0t100 0t100 0t100 0"/>`,SUN='<circle cx="300" cy="90" r="36" opacity=".5"/>';
+const ART={river:SV(SUN+[170,200,230,260].map(WV).join('')),walls:SV(SUN+'<path opacity=".7" d="M0 300V190'+'h16v-14h16v14'.repeat(13)+'V300"/><path opacity=".7" d="M60 300V110h80V300M60 110v-16h16v16M92 110v-16h16v16M124 110v-16h16v16M170 300v-50a30 30 0 0160 0v50"/>')};
+const OBJ=[['Participer à la vie locale','Prendre part aux rendez-vous qui font vivre nos communes.','flag'],['Rapprocher les générations','Créer des occasions de rencontre entre jeunes et adultes.','users'],['Proposer des activités','Des animations pour les jeunes comme pour les adultes.','spark'],['Organiser des événements','Aider à monter, installer et faire vivre des rendez-vous locaux.','cal'],['Projets solidaires et citoyens','Agir ensemble pour l\'entraide et l\'environnement.','heart'],['Encourager le bénévolat','Donner à chacun une place selon son temps et ses envies.','leaf'],['Animer les communes','Apporter de la vie dans les quartiers et les lieux publics.','pin']];
+const TEAMS=[['Fondateur et coordination','users',['Coordination générale','Développement du projet','Organisation des équipes','Relations avec les communes','Préparation des réunions'],'Maholo Dauber, fondateur'],['Secrétariat et administration','clip',['Gestion des documents','Comptes rendus','Suivi administratif','Gestion des inscriptions'],'Responsable à désigner'],['Événements et logistique','cal',['Organisation des événements','Préparation des activités','Installation et rangement','Gestion des bénévoles'],'Responsable à désigner'],['Communication','cam',['Réseaux sociaux','Affiches et publications','Photographies et vidéos','Actualités de l\'association'],'Responsable à désigner'],['Actions citoyennes, jeunesse et solidarité','heart',['Activités pour les jeunes','Actions solidaires','Projets citoyens','Protection de l\'environnement','Actions locales'],'Responsable à désigner']];
+const COM=[{n:'Inzinzac-Lochrist',k:'i',art:'river',s:'Le Blavet, l\'île de Locastel, le parc du Bunz.',l:'Au nord de Lorient, sur les rives du Blavet, Inzinzac-Lochrist allie nature, chemins de promenade et patrimoine industriel.',pl:['Bords du Blavet','Île de Locastel','Halle de Locastel','Parc du Bunz','Forêt de Trémelin']},{n:'Hennebont',k:'h',art:'walls',s:'Remparts, porte Broërec\'h, basilique Notre-Dame-du-Paradis.',l:'Ville historique du Morbihan, Hennebont est connue pour sa ville close, ses remparts et les deux tours de la porte Broërec\'h.',pl:['Remparts','Porte Broërec\'h','Basilique Notre-Dame-du-Paradis','Le Blavet','Le viaduc','Centre historique']}];
+const STEPS=[['Aujourd\'hui','Préparation','Construction du projet, constitution de l\'équipe et préparation du lancement.'],['À venir','Lancement officiel','Les démarches de création seront annoncées ici.'],['Ensuite','Actions locales','Événements et projets à Inzinzac-Lochrist et à Hennebont.']];
+const FAQ=[['Piloxy est-elle déjà une association officielle ?','Non : le projet est en préparation, son lancement officiel reste à venir.'],['Comment participer ?','Depuis la page « Nous rejoindre » : jeunes et adultes sont les bienvenus.'],['Je représente une mairie ou une association.','Choisissez « Mairie, association ou partenaire » dans le formulaire de contact.'],['Que deviennent mes données ?','Elles servent uniquement à traiter votre demande. Avant 15 ans, l\'accord d\'un représentant légal est nécessaire.']];
+const ico=n=>h('span',{className:'ico',innerHTML:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`}),art=k=>h('div',{className:'art',innerHTML:ART[k]}),
+lk=(t,r,g)=>h('a',{className:'btn'+(g?' ghost':''),href:'#/'+r},t),sec=(c,...k)=>h('section',{className:'sec '+c},h('div',{className:'wrap'},...k)),
+hd=(t,s)=>h('header',{className:'phd'},h('div',{className:'wrap'},h('h1',{},t),h('p',{},s))),stat=(n,l)=>h('div',{className:'st'},h('b',{},n),h('span',{},l)),
+shead=(t,s,l)=>h('div',{className:'sh'},h('div',{},h('h2',{},t),s&&h('p',{},s)),l&&lk(l[0],l[1],1)),
+empty=(i,t,x,l,r)=>h('div',{className:'empty'},ico(i),h('h3',{},t),h('p',{className:'muted'},x),lk(l,r,1)),
+cta=()=>sec('alt',h('div',{className:'band'},h('div',{},h('h2',{},'Envie de participer ?'),h('p',{className:'muted'},'Jeunes et adultes, rejoignez l\'aventure Piloxy.')),lk('Rejoindre l\'équipe','rejoindre'))),
+card3=([t,d,i])=>h('article',{className:'card'},ico(i),h('h3',{},t),h('p',{className:'muted'},d)),
+communeCard=c=>h('a',{className:'ph cm '+c.k,href:'#/communes'},art(c.art),h('div',{className:'txt'},h('h3',{},c.n),h('p',{},c.s)));
+const evs=()=>DB.events.filter(e=>e.on&&!e.mem&&(!cf||e.commune===cf)).sort((a,b)=>(a.date||'z')>(b.date||'z')?1:-1),nws=()=>DB.news.filter(n=>n.on&&!n.mem&&(!n.at||new Date(n.at)<=new Date()));
+function body(t){const s=t.length>170,p=h('p',{className:'muted'},s?t.slice(0,170)+'…':t);let o=0;return[p,s&&h('button',{className:'lnk',onclick:e=>{o=!o;p.textContent=o?t:t.slice(0,170)+'…';e.target.textContent=o?'Réduire':'Lire la suite'}},'Lire la suite')]}
+const thumb=i=>/^https:\/\//.test(i.img||'')?h('img',{className:'thumb',src:i.img,alt:'',loading:'lazy',referrerPolicy:'no-referrer'}):h('div',{className:'thumb ph'},art('river')),
+newsCard=n=>h('article',{className:'card'},thumb(n),h('small',{},(n.cat||'Actualité')+' · '+fmt(n.at||n.t)),h('h3',{},n.title),body(n.body||'')),
+evCard=e=>{const d=e.date?new Date(e.date):null;return h('article',{className:'card ev'},h('div',{className:'date'},h('b',{},d?''+d.getDate():'—'),h('span',{},d?d.toLocaleString('fr-FR',{month:'short'}):'À venir')),h('div',{},h('h3',{},e.title),h('small',{},[fmt(e.date),e.commune,e.place].filter(Boolean).join(' · ')),body(e.desc||'')))};
+function home(){const ev=evs().slice(0,3),nw=nws().slice(0,3);return[
+h('section',{className:'hero'},h('div',{className:'wrap hero-g'},h('div',{},h('p',{className:'tag'},'Association en projet · Morbihan'),h('h1',{},'PILOXY'),h('p',{className:'slogan'},'Ensemble, faisons bouger nos communes.'),h('p',{className:'lead'},'Une association en projet, portée par des jeunes motivés, avec l\'envie de créer, partager et agir pour notre territoire.'),h('p',{className:'cta'},lk('Découvrir notre projet','projet'),lk('Nous rejoindre','rejoindre',1))),h('div',{className:'ph hp'},art('river'),h('div',{className:'cap'},h('b',{},'Inzinzac-Lochrist · Hennebont'))))),
+sec('strip',h('div',{className:'stats'},stat('2','communes'),stat('5','équipes'),stat('7','objectifs'),stat('Jeunes et adultes','bienvenus'))),
+sec('',shead('Notre mission','Créer, partager et agir pour notre territoire.',['Tout voir','projet']),h('div',{className:'grid'},OBJ.slice(0,3).map(card3))),
+sec('alt',shead('Deux communes, un même élan',null,['Découvrir','communes']),h('div',{className:'grid2'},COM.map(communeCard))),
+sec('',shead('Dernières actualités',null,['Toutes les actualités','actus']),nw.length?h('div',{className:'grid'},nw.map(newsCard)):empty('news','Les premières actualités arrivent','L\'avancement du projet, les réunions et les annonces seront publiés ici.','Nous contacter','contact')),
+sec('alt',shead('Prochains événements',null,['Tous les événements','events']),ev.length?h('div',{className:'list'},ev.map(evCard)):empty('cal','Aucun événement confirmé pour le moment','Les dates seront annoncées ici dès qu\'elles seront confirmées.','Proposer une idée','contact')),
+cta()]}
+const projet=()=>[hd('Notre association','Un projet associatif porté par des jeunes, pour la vie locale d\'Inzinzac-Lochrist et d\'Hennebont.'),
+sec('',h('div',{className:'two'},h('div',{},h('h2',{},'Un projet en préparation'),h('p',{className:'muted'},'Piloxy n\'est pas encore officiellement déclarée : son lancement officiel reste à venir. Nous préparons l\'association, construisons l\'équipe et imaginons les premières actions.'),h('p',{className:'muted'},'Nous souhaitons développer le projet sur Inzinzac-Lochrist et Hennebont, avec les habitants et les associations locales. Aucune collaboration municipale ni aucun partenariat n\'est acquis à ce jour.')),h('div',{className:'card'},ico('lock'),h('h3',{},'Transparence'),h('p',{className:'muted'},'Ce site ne présente que ce qui existe : aucun partenaire, événement ou membre n\'est annoncé avant confirmation.')))),
+sec('alt',shead('Nos objectifs','Sept façons d\'agir pour nos communes.'),h('div',{className:'grid'},OBJ.map(card3))),
+sec('',shead('Notre démarche'),h('div',{className:'grid'},STEPS.map(([k,t,d],i)=>h('div',{className:'card step'+(i?'':' on')},h('small',{},k),h('h3',{},t),h('p',{className:'muted'},d))))),cta()];
+const equipes=()=>[hd('Nos équipes','Cinq équipes, une seule ambition : faire vivre nos communes. L\'équipe est en cours de constitution.'),sec('',h('div',{className:'grid'},TEAMS.map(([t,i,l,r])=>h('article',{className:'card'},ico(i),h('h3',{},t),h('ul',{},l.map(x=>h('li',{},x))),h('p',{className:'resp'},r))))),cta()];
+const actus=()=>{const l=nws();return[hd('Actualités','Les nouvelles de Piloxy, l\'avancement du projet et les annonces.'),sec('',l.length?h('div',{className:'grid'},l.map(newsCard)):h('div',{className:'empty'},ico('news'),h('h3',{},'Les premières actualités arrivent'),h('p',{className:'muted'},'Vous y trouverez bientôt :'),h('div',{className:'chips',style:'justify-content:center'},['Nouvelles de Piloxy','Avancement du projet','Réunions','Annonces','Recherche de bénévoles','Projets à venir'].map(x=>h('span',{className:'chip'},x))),lk('Être informé : nous contacter','contact',1))),cta()]};
+const evpage=()=>{const l=evs();return[hd('Événements','Les rendez-vous de Piloxy à Inzinzac-Lochrist et à Hennebont.'),sec('',h('div',{className:'chips'},[['','Toutes les communes'],['Inzinzac-Lochrist','Inzinzac-Lochrist'],['Hennebont','Hennebont']].map(([c,t])=>h('button',{className:'chip','aria-pressed':cf===c,onclick:()=>{cf=c;route()}},t))),l.length?h('div',{className:'list'},l.map(evCard)):empty('cal','Aucun événement confirmé pour le moment','Les dates seront annoncées ici dès qu\'elles seront confirmées.','Proposer une idée','contact')),cta()]};
+const communes=()=>[hd('Nos communes et nos partenaires','Inzinzac-Lochrist et Hennebont : deux communes voisines du Blavet, dans le Morbihan.'),
+...COM.map((c,i)=>sec(i?'alt':'',h('div',{className:'two'+(i?' rev':'')},h('div',{className:'ph big '+c.k},art(c.art)),h('div',{},h('h2',{},c.n),h('p',{className:'muted'},c.l),h('p',{},h('b',{},'Lieux emblématiques')),h('div',{className:'chips'},c.pl.map(x=>h('span',{className:'chip'},x))))))),
+sec('',shead('Travailler ensemble','Piloxy veut avancer avec celles et ceux qui font vivre le territoire.'),h('div',{className:'grid'},[['Collectivités','flag','Dialoguer avec les communes pour construire des projets utiles.'],['Associations locales','users','Mettre en commun nos idées et nos bénévoles.'],['Acteurs du territoire','pin','Associer les acteurs locaux aux projets.'],['Habitants','heart','Écouter les envies de celles et ceux qui vivent ici.']].map(card3.bind?([t,i,d])=>card3([t,d,i]):0))),
+sec('alt',h('div',{className:'band'},h('div',{},h('h2',{},'Nos partenaires'),h('p',{className:'muted'},'Aucun partenariat n\'est annoncé à ce jour. Les partenaires de Piloxy apparaîtront ici, avec leur accord.')),lk('Proposer un partenariat','contact')))];
+const clean=v=>{const d={};for(const k in v)d[k]=String(v[k]).trim().slice(0,2000);return d},addReq=(type,v)=>{DB.requests.unshift({id:Date.now(),type,d:clean(v),st:'new',t:new Date().toISOString()});save()};
+const JOIN_F=[['prenom','Prénom','text',0,1],['nom','Nom','text',0,1],['age','Âge','number',0,1],['commune','Commune','sel',['Inzinzac-Lochrist','Hennebont','Autre'],1],['email','Adresse e-mail','email',0,1],['tel','Téléphone (facultatif)','tel'],['domaine','Domaine où vous souhaitez aider','sel',['Événements et logistique','Communication','Secrétariat et administration','Actions citoyennes, jeunesse et solidarité','Autre'],1],['motivation','Votre motivation','area',0,1],['parent','Si j\'ai moins de 15 ans, mon représentant légal est d\'accord.','checkbox'],['consent','J\'accepte que mes informations soient utilisées pour traiter ma demande.','checkbox',0,1]],
+TY={'Question générale':'contact','Mairie, association ou partenaire':'partner','Message d\'habitant':'habitant'},
+CONTACT_F=[['nom','Nom','text',0,1],['email','Adresse e-mail','email',0,1],['type','Vous êtes','sel',Object.keys(TY),1],['message','Message','area',0,1],['consent','J\'accepte que mes informations soient utilisées pour répondre à ma demande.','checkbox',0,1]];
+const rejoindre=()=>[hd('Nous rejoindre','Piloxy accueille des personnes motivées, jeunes et adultes, avec ou sans expérience.'),
+sec('',h('div',{className:'two'},h('div',{},h('h2',{},'Comment ça marche'),h('div',{className:'list',style:'margin:1.2rem 0'},[['Remplissez le formulaire','Quelques informations sur vous et vos envies.'],['Nous vous répondons','L\'équipe étudie chaque candidature.'],['Vous rejoignez une équipe','Selon vos disponibilités et vos centres d\'intérêt.']].map(([t,d],i)=>h('div',{className:'card step'},h('small',{},'Étape '+(i+1)),h('h3',{},t),h('p',{className:'muted'},d)))),h('p',{},h('b',{},'Domaines où vous pouvez aider')),h('div',{className:'chips'},['Événements','Communication','Secrétariat','Jeunesse et solidarité','Environnement'].map(x=>h('span',{className:'chip'},x)))),
+h('div',{className:'card box'},h('h3',{},'Votre candidature'),form('',JOIN_F,v=>{const a=+v.age;if(!(a>=8&&a<=99))return'Indiquez un âge valide.';if(!okMail(v.email))return'Adresse e-mail invalide.';if(!v.consent)return'Veuillez accepter le traitement de vos informations.';if(a<15&&!v.parent)return'Moins de 15 ans : l\'accord d\'un représentant légal est nécessaire.';delete v.consent;delete v.parent;addReq('join',v);return'Merci ! Votre candidature est bien enregistrée.'},{},'Envoyer ma candidature'))))];
+const contact=()=>[hd('Contact','Mairies, associations, partenaires et habitants : écrivez-nous.'),
+sec('',h('div',{className:'two'},h('div',{},h('div',{className:'card'},ico('pin'),h('h3',{},'Communes concernées'),h('p',{className:'muted'},'Inzinzac-Lochrist et Hennebont (Morbihan)')),h('div',{className:'card',style:'margin:1rem 0 2rem'},ico('news'),h('h3',{},'E-mail'),h('p',{className:'muted'},DB.settings.email||'Adresse e-mail à compléter')),h('h2',{style:'margin-bottom:1rem'},'Questions fréquentes'),FAQ.map(([q,a])=>h('details',{},h('summary',{},q),h('p',{className:'muted'},a)))),
+h('div',{className:'card box'},h('h3',{},'Envoyer un message'),form('',CONTACT_F,v=>{if(!okMail(v.email))return'Adresse e-mail invalide.';if(!v.consent)return'Veuillez accepter le traitement de vos informations.';const t=TY[v.type]||'contact';delete v.consent;delete v.type;addReq(t,v);return'Merci ! Votre message est bien enregistré.'},{},'Envoyer le message'))))];
+function form(title,F,fn,val={},bt='Enregistrer'){const f=h('form',{},title&&h('h3',{},title)),m=h('p',{className:'msg','aria-live':'polite'});
+ F.forEach(([n,l,t='text',o,r])=>{let i;if(t==='area')i=h('textarea',{rows:4});else if(t==='sel'){i=h('select',{});o.forEach(x=>i.append(h('option',{},x)))}else i=h('input',{type:t});
+  i.name=n;i.required=!!r;t==='checkbox'?i.checked=!!val[n]:i.value=val[n]??'';if(t==='password')i.autocomplete=F===LOGIN_F?'current-password':'new-password';f.append(t==='checkbox'?h('label',{className:'chk'},i,l):h('label',{},l,i))});
+ f.append(h('button',{className:'btn'},bt),m);
+ f.onsubmit=async e=>{e.preventDefault();const v={};F.forEach(([n,,t])=>v[n]=t==='checkbox'?f.elements[n].checked:f.elements[n].value.trim());
+  try{const r=await fn(v);m.textContent=r||'';if(r&&r.startsWith('Merci'))f.reset()}catch(x){m.textContent='Erreur technique : '+x.message+'. Ouvrez le site en HTTPS ou depuis votre navigateur.'}};return f}
+const LOGIN_F=[['email','E-mail','email',0,1],['pw','Mot de passe','password',0,1]],SIGN_F=[['name','Nom complet','text',0,1],['email','E-mail','email',0,1],['pw','Mot de passe (12 caractères minimum)','password',0,1],['pw2','Confirmer le mot de passe','password',0,1],['consent','J\'accepte que mes informations soient utilisées pour gérer mon compte.','checkbox',0,1]],FOUNDER_F=SIGN_F.slice(1,4),PW_F=[['old','Mot de passe actuel','password',0,1],['pw','Nouveau mot de passe (12 caractères minimum)','password',0,1],['pw2','Confirmer','password',0,1]];
+const pwOK=v=>okMail(v.email)&&v.pw.length>=12&&v.pw===v.pw2,BAD='Vérifiez l\'e-mail et saisissez deux fois le même mot de passe (12 caractères minimum).',start=u=>{setSes({id:u.id,exp:Date.now()+72e5});log('connexion',u.email);route()};
+async function loginFn(v){const L=DB.lock||{n:0,until:0};if(Date.now()<L.until)return'Trop de tentatives. Réessayez dans 5 minutes.';const u=DB.users.find(x=>x.email===v.email.toLowerCase()&&x.on);
+ if(!u||await hash(v.pw,u.salt)!==u.hash){L.n++;if(L.n>=5){L.until=Date.now()+3e5;L.n=0}DB.lock=L;log('connexion_échec',v.email);return'Identifiants invalides.'}DB.lock={n:0,until:0};start(u)}
+async function signFn(v){if(!v.consent||!v.name||!pwOK(v))return BAD;if(DB.users.some(x=>x.email===v.email.toLowerCase()))return'Cet e-mail a déjà un compte.';start(await addUser(v.name,v.email,v.pw,'member'))}
+async function founderFn(v){if(!pwOK(v))return BAD;if(DB.users.length)return'Le compte fondateur existe déjà.';start(await addUser('Maholo Dauber',v.email,v.pw,'super_admin'))}
+async function pwFn(v){const m=me();if(!m||await hash(v.old,m.salt)!==m.hash||v.pw.length<12||v.pw!==v.pw2)return'Mot de passe actuel incorrect ou nouveau mot de passe invalide.';m.salt=b64(crypto.getRandomValues(new Uint8Array(16)));m.hash=await hash(v.pw,m.salt);log('mot_de_passe',m.email);save();return'Mot de passe modifié.'}
+const tb=(k,t)=>h('button',{type:'button','aria-pressed':tab===k,onclick:()=>{tab=k;route()}},t);
+function compte(){const u=me();if(u)return[hd('Espace membre','Bonjour '+u.name.split(' ')[0]+', bienvenue dans votre espace.'),sec('',member(u))];const first=!DB.users.length;
+ return[hd('Espace membre','Connectez-vous pour accéder aux annonces, au calendrier interne et aux informations réservées.'),sec('',h('div',{className:'two'},h('div',{},h('h2',{style:'margin-bottom:1rem'},'Ce que vous y trouvez'),[['news','Annonces réservées aux membres'],['cal','Calendrier interne des activités'],['users','Informations de l\'association'],['lock','Gestion de votre compte et de votre mot de passe']].map(([i,t])=>h('div',{className:'card',style:'margin-bottom:.8rem;display:flex;gap:1rem;align-items:center'},ico(i),h('b',{},t)))),
+ h('div',{className:'card box'},first?[h('h3',{},'Première installation'),h('p',{className:'muted'},'Créez le compte fondateur de Maholo Dauber. Il aura le rôle Super administrateur et gérera ensuite les autres comptes.'),form('',FOUNDER_F,founderFn,{},'Créer le compte fondateur')]:[h('div',{className:'tabs'},tb('in','Connexion'),tb('up','Créer un compte membre')),tab==='in'?form('',LOGIN_F,loginFn,{},'Se connecter'):form('',SIGN_F,signFn,{},'Créer mon compte')],saveOK?null:h('p',{className:'msg'},'Mode aperçu : l\'enregistrement est bloqué. Ouvrez le fichier dans votre navigateur pour conserver les données.'))))]}
+function member(u){const mem=DB.events.filter(e=>e.on&&(e.mem||(e.date||'')>=today())).sort((a,b)=>(a.date||'z')>(b.date||'z')?1:-1).slice(0,6),nw=DB.news.filter(n=>n.on&&n.mem);
+ return h('div',{className:'grid'},h('article',{className:'card'},ico('users'),h('h3',{},u.name),h('p',{className:'muted'},u.email),h('p',{},'Rôle : '+RL[u.role]),can('admin')&&h('p',{},lk('Accéder à l\'administration','admin')),h('button',{className:'btn ghost',onclick:()=>{log('déconnexion',u.email);setSes(null);route()}},'Se déconnecter')),
+ h('article',{className:'card'},ico('news'),h('h3',{},'Annonces des membres'),nw.length?nw.map(n=>h('p',{},h('b',{},n.title),h('br'),h('span',{className:'muted'},(n.body||'').slice(0,200)))):h('p',{className:'muted'},'Aucune annonce pour le moment.')),
+ h('article',{className:'card'},ico('cal'),h('h3',{},'Calendrier interne'),mem.length?mem.map(e=>h('p',{},h('b',{},e.title),h('br'),h('span',{className:'muted'},[fmt(e.date),e.commune,e.mem?'réservé aux membres':''].filter(Boolean).join(' · ')))):h('p',{className:'muted'},'Aucune activité programmée.')),
+ h('article',{className:'card'},ico('flag'),h('h3',{},'L\'association'),h('p',{className:'muted'},'Piloxy est un projet en préparation, porté par des jeunes à Inzinzac-Lochrist et Hennebont. Le lancement officiel reste à venir.')),
+ h('article',{className:'card'},ico('lock'),form('Changer mon mot de passe',PW_F,pwFn,{},'Modifier')))}
+function reqCard(r){const s=h('select',{onchange:()=>{if(!can('admin'))return;r.st=s.value;log('demande_statut',r.type+' → '+s.value);save()}});ST.forEach(([v,l])=>s.append(h('option',{value:v,selected:v===r.st},l)));
+ return h('div',{className:'card'},h('small',{},r.type+' · '+fmt(r.t)),h('p',{},Object.entries(r.d).map(([k,v])=>k+' : '+v).join(' · ')),s,h('button',{className:'lnk',style:'margin-left:1rem',onclick:()=>{if(can('admin')&&confirm('Supprimer cette demande ?')){DB.requests=DB.requests.filter(x=>x!==r);log('demande_suppression',r.type);save();route()}}},'Supprimer'))}
+function dash(p){const q=DB.requests,n=s=>q.filter(r=>r.st===s).length,c=(l,x)=>h('div',{className:'card st'},h('b',{},''+x),h('span',{},l));
+ p.append(h('div',{className:'stats'},c('Utilisateurs actifs',DB.users.filter(u=>u.on).length),c('Candidatures',q.filter(r=>r.type==='join').length),c('Événements à venir',DB.events.filter(e=>e.on&&(e.date||'')>=today()).length),c('Nouvelles demandes',n('new'))),h('h3',{},'Demandes par statut'),ST.map(([s,l])=>h('div',{className:'bar'},l.split(' ')[0],h('i',{style:`width:${q.length?n(s)/q.length*100:0}%`}),''+n(s))),h('h3',{},'Dernières demandes'),q.length?q.slice(0,5).map(reqCard):h('p',{className:'muted'},'Aucune demande.'))}
+const reqs=p=>p.append(DB.requests.length?DB.requests.map(reqCard):h('p',{className:'muted'},'Aucune demande pour le moment.'));
+const EF=[['title','Titre'],['date','Date et heure','datetime-local'],['place','Lieu'],['commune','Commune','sel',['Inzinzac-Lochrist','Hennebont']],['desc','Description et infos pratiques','area'],['img','URL de la photo (https)'],['mem','Réservé aux membres','checkbox'],['on','Publié (sinon brouillon)','checkbox']],NF=[['title','Titre'],['cat','Catégorie'],['body','Texte','area'],['img','URL de la photo (https)'],['at','Publication programmée','datetime-local'],['mem','Réservé aux membres','checkbox'],['on','Publié (sinon brouillon)','checkbox']];
+function crud(p,k,F,ed){p.replaceChildren(h('div',{className:'card'},form(ed?'Modifier':'Créer',F,v=>{if(!can('admin'))return'Accès refusé.';if(!v.title)return'Le titre est obligatoire.';if(ed)Object.assign(ed,v);else DB[k].unshift({id:uid(),t:new Date().toISOString(),...v});log(k+(ed?'_modification':'_création'),v.title);save();crud(p,k,F)},ed||{},ed?'Enregistrer':'Créer')),
+ DB[k].map(x=>h('div',{className:'card'},h('b',{},x.title+(x.on?'':' (brouillon)')),h('br'),h('button',{className:'lnk',onclick:()=>{crud(p,k,F,x);scrollTo(0,0)}},'Modifier'),h('button',{className:'lnk',onclick:()=>{if(can('admin')&&confirm('Supprimer ?')){DB[k]=DB[k].filter(y=>y!==x);log(k+'_suppression',x.title);save();crud(p,k,F)}}},'Supprimer'))))}
+function users(p){DB.users.forEach(u=>{const self=u.id===me().id,r=h('select',{disabled:self,onchange:()=>{if(!can('super_admin'))return;u.role=r.value;log('rôle',u.email+' → '+r.value);save()}}),a=h('input',{type:'checkbox',checked:u.on,disabled:self,onchange:()=>{if(!can('super_admin'))return;u.on=a.checked;log('compte',u.email+(u.on?' activé':' désactivé'));save()}});
+ ROLES.forEach(x=>r.append(h('option',{value:x,selected:x===u.role},RL[x])));p.append(h('div',{className:'card'},h('b',{},u.name),h('small',{},' — '+u.email),h('p',{},r),h('label',{className:'chk'},a,'Compte actif')))});
+ p.append(h('div',{className:'card'},form('Ajouter un utilisateur',[['name','Nom','text',0,1],['email','E-mail','email',0,1],['pw','Mot de passe (12 caractères minimum)','password',0,1],['role','Rôle','sel',ROLES]],async v=>{if(!can('super_admin'))return'Accès refusé.';if(!v.name||!okMail(v.email)||v.pw.length<12||DB.users.some(x=>x.email===v.email.toLowerCase()))return'Données invalides ou e-mail déjà utilisé.';await addUser(v.name,v.email,v.pw,v.role);log('utilisateur_création',v.email);route()},{},'Ajouter')))}
+function sets(p){p.append(h('div',{className:'card'},form('Informations et photos du site',[['email','E-mail de l\'association','email'],['facebook','Facebook (https)'],['instagram','Instagram (https)'],['hero','Photo d\'accueil (URL https)'],['inzinzac','Photo Inzinzac-Lochrist (URL https)'],['hennebont','Photo Hennebont (URL https)'],['credit','Crédits supplémentaires']],v=>{if(!can('super_admin'))return'Accès refusé.';Object.assign(DB.settings,v);log('paramètres','modifiés');save();initImg();return'Enregistré.'},DB.settings)),
+ h('p',{},h('button',{className:'btn',onclick:()=>h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'})),download:'piloxy-sauvegarde-'+today().slice(0,10)+'.json'}).click()},'Télécharger une sauvegarde')),
+ h('label',{},'Restaurer une sauvegarde',h('input',{type:'file',accept:'.json',onchange:async e=>{try{if(!can('super_admin'))throw 0;const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.users))throw 0;DB=d;save();location.reload()}catch{alert('Fichier invalide ou accès refusé.')}}})))}
+const jour=p=>p.append(DB.audit.map(a=>h('p',{className:'muted'},fmt(a.t)+' · '+a.u+' · '+a.a+' · '+a.d)));
+function adminView(){V=[['Tableau de bord','admin',dash],['Demandes','admin',reqs],['Événements','admin',p=>crud(p,'events',EF)],['Actualités','admin',p=>crud(p,'news',NF)],['Utilisateurs','super_admin',users],['Paramètres','super_admin',sets],['Journal','super_admin',jour]].filter(v=>can(v[1]));if(cur>=V.length)cur=0;const p=h('div',{className:'pane'});V[cur][2](p);return[hd(V[cur][0],'Administration PILOXY · '+RL[me().role]),sec('',p)]}
+function foot(){const S=DB.settings;$('#ft').replaceChildren(h('div',{className:'wrap'},h('div',{className:'fg'},h('div',{},h('b',{className:'logo'},h('i'),'PILOXY'),h('p',{},'Ensemble, faisons bouger nos communes.'),h('p',{},'Association en projet · Inzinzac-Lochrist et Hennebont (Morbihan)')),h('div',{},h('b',{},'Le site'),[['Accueil','accueil'],['Notre association','projet'],['Nos équipes','equipes'],['Actualités','actus'],['Événements','events'],['Nos communes','communes']].map(([t,r])=>h('a',{href:'#/'+r},t))),h('div',{},h('b',{},'Contact'),h('span',{},S.email||'E-mail à compléter'),['facebook','instagram'].filter(k=>/^https:\/\//.test(S[k]||'')).map(k=>h('a',{href:S[k],target:'_blank',rel:'noopener'},k[0].toUpperCase()+k.slice(1))),h('a',{href:'#/rejoindre'},'Nous rejoindre'),h('a',{href:'#/compte'},'Espace membre'))),
+ h('p',{className:'fb'},'Projet en préparation : l\'association n\'est pas encore officiellement déclarée. '+(S.credit?S.credit+' · ':'')+'Photos : Inzinzac-Lochrist © Thibault Poriel / Lorient Bretagne Sud Tourisme ; Hennebont © hennebont.net.')))}
+function buildMenu(){const M=$('#mn'),a=location.hash==='#/admin',X=[],u=me(),L=(t,href)=>h('a',{href},t),B=(t,f)=>h('button',{onclick:()=>{M.hidden=true;f()}},t);
+ if(a)V.forEach((v,i)=>X.push(B(v[0],()=>{cur=i;route()})));else X.push([['Accueil','accueil'],['Notre association','projet'],['Nos équipes','equipes'],['Actualités','actus'],['Événements','events'],['Nos communes','communes'],['Nous rejoindre','rejoindre'],['Contact','contact']].map(([t,r])=>L(t,'#/'+r)));
+ X.push(h('hr'));if(a)X.push(L('Espace membre','#/compte'),L('Voir le site','#/accueil'));else{X.push(L(u?'Mon espace membre':'Espace membre','#/compte'));if(can('admin'))X.push(L('Administration','#/admin'))}
+ if(u)X.push(B('Déconnexion',()=>{log('déconnexion',u.email);setSes(null);location.hash='#/accueil';route()}));M.replaceChildren(...X.flat())}
+$('#bg').onclick=()=>{const M=$('#mn');M.hidden=!M.hidden;$('#bg').setAttribute('aria-expanded',!M.hidden)};
+const PGS={accueil:home,projet,equipes,actus,events:evpage,communes,rejoindre,contact,compte};
+function route(){const r=location.hash.replace(/^#\/?/,'')||'accueil',adm=r==='admin';if(adm&&!can('admin')){location.hash='#/compte';return}
+ $('#mn').hidden=true;$('#bg').setAttribute('aria-expanded',false);$('#app').replaceChildren(...[].concat(adm?adminView():(PGS[r]||home)()));foot();buildMenu();scrollTo(0,0)}
+initImg();addEventListener('hashchange',route);route();
+</script></body></html>
