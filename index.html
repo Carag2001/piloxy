@@ -67,9 +67,13 @@ const SEC={requests:['Demandes reçues',['view','edit','delete']],events:['Évé
 ALL=Object.entries(SEC).flatMap(([s,[,a]])=>a.map(x=>s+':'+x)),
 PRE={'Lecteur':ALL.filter(p=>/:view$/.test(p)&&!/^audit/.test(p)),'Modérateur':ALL.filter(p=>/^requests/.test(p)||/^(events|news):view/.test(p)),'Éditeur':ALL.filter(p=>/^(events|news|team|partners|faq|media)/.test(p)||p==='requests:view'),'Accès complet':ALL},
 RL={founder:'Fondateur',admin:'Administrateur',member:'Membre'};
+// ---- COMPTE FONDATEUR PERMANENT : après la première création, collez ici la ligne « const FOUNDER={...}; » fournie par le site
+const FOUNDER={"id":"4e0f9ade-6cf9-4981-b056-d12da24d9d84","c":1796578224784,"name":"Maholo Dauber","email":"maholo.contact@gmail.com","salt":"PvQ6LRq0hBuzl4CTG3ACyA==","hash":"elh0zd6mHr4v7ZFBsSCOZu+odY554osyXZl9kQW+NEE=","role":"founder","perms":["requests:view","requests:edit","requests:delete","events:view","events:create","events:edit","events:delete","news:view","news:create","news:edit","news:delete","team:view","team:edit","partners:view","partners:create","partners:edit","partners:delete","media:view","media:create","media:edit","media:delete","faq:view","faq:create","faq:edit","faq:delete","site:edit","audit:view"],"mc":false,"on":true};
 let DB={users:[],requests:[],events:[],news:[],audit:[],settings:{},roles:[],partners:[],faq:[],media:[]},cf='',SES=null,cur=0,sel=null,saveOK=true;
 try{DB={...DB,...JSON.parse(localStorage.getItem(K)||localStorage.getItem('piloxy_v2'))}}catch{}
 DB.users.forEach(u=>{if(u.role==='super_admin')u.role='founder';if(u.role==='team_lead')u.role='member';if(u.role==='admin'&&!u.perms)u.perms=[...ALL]});
+if(FOUNDER&&!DB.users.some(u=>u.role==='founder')){DB.users.unshift({...FOUNDER});try{localStorage.setItem(K,JSON.stringify(DB))}catch{}}
+try{navigator.storage?.persist?.()}catch{}
 try{SES=JSON.parse(sessionStorage.px)}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(DB))}catch{saveOK=false}},setSes=o=>{SES=o;try{o?sessionStorage.px=JSON.stringify(o):sessionStorage.removeItem('px')}catch{}};
 const me=()=>SES&&SES.exp>Date.now()&&DB.users.find(u=>u.id===SES.id&&u.on),fnd=()=>me()?.role==='founder',adm=()=>['founder','admin'].includes(me()?.role),
@@ -139,7 +143,7 @@ const pfFn=v=>{const m=me();if(!m)return'Connexion requise.';if(v.photo&&!/^http
 const start=u=>{setSes({id:u.id,exp:Date.now()+72e5});log('connexion',u.email);location.hash=u.mc?'#/compte':'#/compte';route()};
 async function loginFn(v){const L=DB.lock||{n:0,until:0};if(Date.now()<L.until)return'Trop de tentatives. Réessayez dans 5 minutes.';const u=DB.users.find(x=>x.email===v.email.toLowerCase()&&x.on);
  if(!u||await hash(v.pw,u.salt)!==u.hash){L.n++;if(L.n>=5){L.until=Date.now()+3e5;L.n=0}DB.lock=L;log('connexion_échec',v.email);return'Identifiants invalides, ou compte désactivé.'}DB.lock={n:0,until:0};start(u)}
-async function founderFn(v){if(DB.users.length)return'Le compte fondateur existe déjà.';if(!okMail(v.email)||v.pw.length<12||v.pw!==v.pw2)return'Vérifiez l\'e-mail et saisissez deux fois le même mot de passe (12 caractères minimum).';start(await addUser('Maholo Dauber',v.email,v.pw,'founder',[...ALL],false))}
+async function founderFn(v){if(DB.users.length)return'Le compte fondateur existe déjà.';if(!okMail(v.email)||v.pw.length<12||v.pw!==v.pw2)return'Vérifiez l\'e-mail et saisissez deux fois le même mot de passe (12 caractères minimum).';const u=await addUser('Maholo Dauber',v.email,v.pw,'founder',[...ALL],false);prompt('Copiez cette ligne et collez-la dans votre fichier à la place de « const FOUNDER=null; » :','const FOUNDER='+JSON.stringify(u)+';');start(u)}
 async function pwFn(v){const m=me();if(!m||await hash(v.old,m.salt)!==m.hash||v.pw.length<12||v.pw!==v.pw2||v.pw===v.old)return'Mot de passe actuel incorrect, ou nouveau mot de passe invalide (12 caractères minimum, différent de l\'ancien).';m.salt=salt();m.hash=await hash(v.pw,m.salt);m.mc=false;log('mot_de_passe',m.email);save();route();return'Mot de passe modifié.'}
 function compte(){const u=me();
  if(u&&u.mc)return[hd('Choisissez votre mot de passe','Votre compte a été créé avec un mot de passe provisoire. Remplacez-le pour continuer.'),sec('',h('div',{className:'card box',style:'max-width:520px'},form('',PW_F,pwFn,{},'Enregistrer mon mot de passe')))];
