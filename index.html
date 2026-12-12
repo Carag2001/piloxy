@@ -58,7 +58,7 @@ dialog{border:0;border-radius:10px;padding:0;width:min(520px,92vw);max-height:90
 </style></head><body>
 <header class="nav"><div class="wrap nv"><nav class="l" id="dl"></nav><a class="logo" href="#/accueil"><i></i>PILOXY</a><div class="r"><a class="nl" href="#/compte" id="acc">Espace membre</a><a class="btn" href="#/rejoindre">Rejoindre l'association</a><button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button></div></div></header>
 <nav class="menu" id="mn" hidden></nav><main id="app"></main><footer id="ft"></footer><dialog id="dlg" aria-label="Profil du membre"></dialog>
-<script>
+<script src="piloxy-serveur.js"></script>
 const K='piloxy_v3',$=q=>document.querySelector(q),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),today=()=>new Date().toISOString().slice(0,16),uid=()=>crypto.randomUUID(),
 fmt=d=>d?new Date(d).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'}):'Date à confirmer',
 h=(t,a,...k)=>{const e=document.createElement(t);for(const x in a||{})x.includes('-')?e.setAttribute(x,a[x]):e[x]=a[x];e.append(...k.flat(9).filter(x=>x!=null&&x!==false));return e};
